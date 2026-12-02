@@ -1,25 +1,31 @@
-
 pipeline {
     agent any
 
-   
-    stages {
+    tools {
+        maven 'Maven'
+    }
 
+    stages {
         stage('Git Checkout') {
             steps {
-                echo 'Fetching code from GitHub'
-                checkout scm
+                git branch: 'main',
+                    url: 'https://github.com/ullascr7/sonar1.git'
             }
         }
 
-   
+        stage('Build') {
+            steps {
+                bat 'mvn clean install'
+            }
+        }
 
         stage('SonarQube Analysis') {
             steps {
-                echo 'Running SonarQube Analysis'
-
                 withSonarQubeEnv('SonarQube-Local') {
-                    bat 'mvn sonar:sonar -Dsonar.projectKey=Jenkins-Calculator'
+                    bat '''
+                    mvn sonar:sonar ^
+                    -Dsonar.projectKey=Jenkins-Calculator
+                    '''
                 }
             }
         }
@@ -27,9 +33,8 @@ pipeline {
 
     post {
         success {
-            echo 'Build and SonarQube Analysis Successful!'
+            echo 'Build Successful!'
         }
-
         failure {
             echo 'Build Failed. Check Console Output.'
         }
