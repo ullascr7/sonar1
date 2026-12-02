@@ -24,7 +24,7 @@ pipeline {
                    echo 'running'
                 withSonarQubeEnv('SonarQube-Local') {
                  
-                    bat 'mvn sonar:sonar -Dsonar.projectKey=simple-calculator1'
+                    bat "${mvn}/bin/mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=Simple-Calculator -Dsonar.projectName='Simple Calculator'"
                 }
             }
         }
