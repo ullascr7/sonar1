@@ -21,11 +21,10 @@ pipeline {
 
         stage('SonarQube Analysis') {
             steps {
+                   echo 'running'
                 withSonarQubeEnv('SonarQube-Local') {
-                    bat '''
-                    mvn sonar:sonar ^
-                    -Dsonar.projectKey=simple-calculator1
-                    '''
+                 
+                    bat 'mvn sonar:sonar -Dsonar.projectKey=simple-calculator1'
                 }
             }
         }
