@@ -24,7 +24,7 @@ pipeline {
                 withSonarQubeEnv('SonarQube-Local') {
                     bat '''
                     mvn sonar:sonar ^
-                    -Dsonar.projectKey=sonar1
+                    -Dsonar.projectKey=simple-calculator1
                     '''
                 }
             }
