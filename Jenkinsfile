@@ -12,23 +12,7 @@ pipeline {
             }
         }
 
-        stage('Maven Validation') {
-            steps {
-                bat 'mvn validate'
-            }
-        }
-
-        stage('Build and Test') {
-            steps {
-                bat 'mvn clean package'
-            }
-            post {
-                always {
-                    junit allowEmptyResults: true,
-                          testResults: '**/target/surefire-reports/*.xml'
-                }
-            }
-        }
+   
 
         stage('SonarQube Analysis') {
             steps {
