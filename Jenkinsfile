@@ -29,16 +29,26 @@ pipeline {
             }
         }
 
-        stage('SonarQube Analysis') {
-            steps {
-                echo 'Running SonarQube Analysis'
+       
+stage('SonarQube Analysis') {
+    steps {
+        echo 'Running SonarQube Analysis'
 
-                withSonarQubeEnv('SonarQube-Local') {
-                    bat 'mvn -B sonar:sonar -Dsonar.projectKey=simple-calculator1 -Dsonar.verbose=true'
-                }
-            }
+        withSonarQubeEnv('SonarQube-Local') {
+            bat '''
+                echo Checking Maven installation...
+                where mvn
+                call mvn -version
+
+                echo Starting SonarQube Scanner...
+                call mvn -B sonar:sonar -Dsonar.projectKey=simple-calculator1 -Dsonar.verbose=true
+
+                if errorlevel 1 exit /b 1
+            '''
         }
     }
+}
+
 
     post {
         success {
