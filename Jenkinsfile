@@ -30,15 +30,18 @@ pipeline {
         }
 
         stage('SonarQube Analysis') {
-            steps {
-                echo 'Running SonarQube Analysis'
+    steps {
+        echo 'Running SonarQube Analysis'
 
-                withSonarQubeEnv('SonarQube-Local') {
-                    bat 'mvn sonar:sonar -Dsonar.projectKey=simple-calculator1'
-                }
-            }
+        withSonarQubeEnv('SonarQube-Local') {
+            bat '''
+                mvn -B sonar:sonar ^
+                -Dsonar.projectKey=simple-calculator1 ^
+                -Dsonar.verbose=true
+            '''
         }
     }
+}
 
     post {
         success {
