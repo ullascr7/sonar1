@@ -14,8 +14,8 @@
          <maven.compiler.source>17</maven.compiler.source>
          <maven.compiler.target>17</maven.compiler.target>
 
-         <sonar.projectKey>Simple Calculator</sonar.projectKey>
-         <sonar.projectName>Simple Calculator</sonar.projectName>
+         <sonar.projectKey>Simple Calculator1</sonar.projectKey>
+         <sonar.projectName>Simple Calculator1</sonar.projectName>
          <sonar.host.url>http://localhost:9000</sonar.host.url>
          
     </properties>
