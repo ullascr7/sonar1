@@ -1,7 +1,7 @@
+
 pipeline {
     agent any
 
-   
     stages {
 
         stage('Git Checkout') {
@@ -30,18 +30,15 @@ pipeline {
         }
 
         stage('SonarQube Analysis') {
-    steps {
-        echo 'Running SonarQube Analysis'
+            steps {
+                echo 'Running SonarQube Analysis'
 
-        withSonarQubeEnv('SonarQube-Local') {
-            bat '''
-                mvn -B sonar:sonar ^
-                -Dsonar.projectKey=simple-calculator1 ^
-                -Dsonar.verbose=true
-            '''
+                withSonarQubeEnv('SonarQube-Local') {
+                    bat 'mvn -B sonar:sonar -Dsonar.projectKey=simple-calculator1 -Dsonar.verbose=true'
+                }
+            }
         }
     }
-}
 
     post {
         success {
