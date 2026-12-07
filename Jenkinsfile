@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_IMAGE = 'rullascr7/jenkins-java-app'
+        DOCKER_IMAGE = 'ullascr7/jenkins-java-app'
         DOCKER_CREDENTIALS = 'dockerhub-credentials'
     }
 
